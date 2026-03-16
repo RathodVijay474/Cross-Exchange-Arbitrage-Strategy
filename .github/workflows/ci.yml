@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  research:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Run sample backtest
+        run: python -m cross_exchange_arb.cli run-backtest --data ..\data\sample\equities_quotes.csv --config ..\config\strategy.yaml --output ..\docs\sample_backtest_metrics.json
+      - name: Upload metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-backtest-metrics
+          path: docs/sample_backtest_metrics.json
+
+  execution:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Setup CMake
+        uses: jwlawson/actions-setup-cmake@v2
+      - name: Configure
+        run: cmake -S cpp -B cpp\build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build cpp\build --config Release
+      - name: Test
+        run: ctest --test-dir cpp\build --output-on-failure -C Release
+      - name: Benchmark
+        run: .\cpp\build\Release\arb_benchmark.exe | Tee-Object -FilePath docs\cpp_benchmark.txt
+      - name: Upload benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp-benchmark
+          path: docs/cpp_benchmark.txt

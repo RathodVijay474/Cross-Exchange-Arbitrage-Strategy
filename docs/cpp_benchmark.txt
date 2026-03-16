@@ -1,0 +1,4 @@
+iterations=1000000
+hits=1000000
+total_ns=519938800
+avg_ns_per_detect=519.939

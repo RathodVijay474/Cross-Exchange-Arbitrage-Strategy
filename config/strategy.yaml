@@ -1,0 +1,18 @@
+venues:
+  - EXCHANGE_A
+  - EXCHANGE_B
+symbol: XYZ
+latency_budget_micros: 900
+minimum_spread_bps: 5.0
+minimum_confidence_zscore: 0.8
+max_order_qty: 500
+max_gross_position: 2000
+max_notional_per_order: 100000.0
+per_share_fee:
+  EXCHANGE_A: 0.0030
+  EXCHANGE_B: 0.0025
+rebate_per_share:
+  EXCHANGE_A: 0.0005
+  EXCHANGE_B: 0.0002
+slippage_bps: 0.5
+rebalance_threshold_qty: 1000

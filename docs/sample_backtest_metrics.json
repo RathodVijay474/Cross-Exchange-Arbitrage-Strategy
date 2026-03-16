@@ -1,0 +1,45 @@
+{
+  "fills": [
+    {
+      "ts": "2026-03-16T09:30:00.200000",
+      "symbol": "XYZ",
+      "buy_venue": "EXCHANGE_A",
+      "sell_venue": "EXCHANGE_B",
+      "qty": 500,
+      "gross_pnl": 29.997749999992607,
+      "net_pnl": 27.597749999992608,
+      "spread_bps": 6.99685141686173
+    },
+    {
+      "ts": "2026-03-16T09:30:00.300000",
+      "symbol": "XYZ",
+      "buy_venue": "EXCHANGE_A",
+      "sell_venue": "EXCHANGE_B",
+      "qty": 500,
+      "gross_pnl": 29.997250000000975,
+      "net_pnl": 27.597250000000976,
+      "spread_bps": 6.996152116336753
+    },
+    {
+      "ts": "2026-03-16T09:30:00.400000",
+      "symbol": "XYZ",
+      "buy_venue": "EXCHANGE_A",
+      "sell_venue": "EXCHANGE_B",
+      "qty": 500,
+      "gross_pnl": 24.995999999994467,
+      "net_pnl": 22.59599999999447,
+      "spread_bps": 5.995203836930683
+    }
+  ],
+  "metrics": {
+    "trades": 3,
+    "gross_pnl": 84.99099999998805,
+    "net_pnl": 77.79099999998806,
+    "avg_trade_pnl": 25.930333333329354,
+    "win_rate": 1.0,
+    "sharpe_like": 10.99800927903587,
+    "max_drawdown": 0.0,
+    "avg_spread_bps": 6.6627357900430555,
+    "latency_budget_micros": 900
+  }
+}
