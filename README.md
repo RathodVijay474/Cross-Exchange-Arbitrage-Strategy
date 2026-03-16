@@ -48,4 +48,3 @@ ctest --test-dir cpp\build --output-on-failure -C Release
 - Risk check layer before order release.
 - Sample documentation, tests, and benchmark methodology.
 
-See [Architecture](E:\Rathod\Programming\AlgoTrading_Strategies\Cross Exchange Arbitrage Strategy\docs\architecture.md), [Data Pipeline](E:\Rathod\Programming\AlgoTrading_Strategies\Cross Exchange Arbitrage Strategy\docs\data_pipeline.md), [Operations](E:\Rathod\Programming\AlgoTrading_Strategies\Cross Exchange Arbitrage Strategy\docs\operations.md), and [Performance](E:\Rathod\Programming\AlgoTrading_Strategies\Cross Exchange Arbitrage Strategy\docs\performance.md).
